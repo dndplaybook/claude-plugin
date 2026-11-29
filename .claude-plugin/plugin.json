@@ -1,0 +1,14 @@
+{
+  "name": "dndplaybook",
+  "displayName": "DndPlaybook",
+  "version": "0.1.0",
+  "description": "Prep D&D campaigns in your DndPlaybook library: the DndPlaybook connector, and skills for building campaigns with it.",
+  "author": {
+    "name": "DndPlaybook"
+  },
+  "homepage": "https://dndplaybook.com",
+  "repository": "https://github.com/dndplaybook/claude-plugin",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://dndplaybook.com/privacy",
+  "keywords": ["dnd", "ttrpg", "campaign", "dungeon master"]
+}

@@ -1,0 +1,54 @@
+# DndPlaybook
+
+DndPlaybook is where Dungeons & Dragons players and DMs prep their campaigns: characters, NPCs,
+monsters, items, locations, factions and documents such as encounters and shops, with artwork made
+in the context of each one. This plugin connects Claude to your DndPlaybook library and adds a skill
+for building a campaign in it.
+
+## What it includes
+
+- **The DndPlaybook connector** (`https://dndplaybook.com/mcp`). Claude can read your library, look
+  up SRD 5.2.1 rules entries, show your artwork, and create and edit records and pages when you ask.
+  It works only on your own library.
+- **One-player campaign** skill. Plans and builds a short campaign for one player and one DM: a
+  region and its places, a companion, a villain, a small cast, a signature item, three short
+  adventures with their encounters, and a run sheet for the first session, all filed in a campaign
+  in your library.
+
+## Install in Claude Code
+
+```
+/plugin install dndplaybook --marketplace dndplaybook/claude-plugin
+```
+
+On Claude Code before 2.1.275, add the marketplace first:
+
+```
+/plugin marketplace add dndplaybook/claude-plugin
+/plugin install dndplaybook@dndplaybook
+```
+
+## Setup
+
+You need a DndPlaybook account. The first time Claude calls a DndPlaybook tool, it asks you to sign in
+to DndPlaybook and approve the connection. You can disconnect at any time from Connected apps in your
+DndPlaybook Settings. Setup steps for each app: https://dndplaybook.com/ai-apps
+
+## What it sends and where
+
+The plugin runs no local code. Its only connection is the remote connector at
+`https://dndplaybook.com/mcp`, signed in with OAuth. Claude sends that server the arguments of each
+tool it calls, such as a search term or the text of a new page, and the server answers with records
+from your library. Records the connector creates start hidden from your players until you publish them.
+
+## Privacy
+
+Privacy policy: https://dndplaybook.com/privacy
+
+## Support
+
+https://dndplaybook.com/contact
+
+## Licence
+
+Apache License 2.0 (see `LICENSE`). The DndPlaybook name and icon are not covered by it; see `NOTICE`.

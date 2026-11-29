@@ -1,0 +1,14 @@
+{
+  "name": "dndplaybook",
+  "description": "DndPlaybook's plugin for Claude Code: the DndPlaybook connector and skills for building D&D campaigns in your library.",
+  "owner": {
+    "name": "DndPlaybook",
+    "url": "https://dndplaybook.com"
+  },
+  "plugins": [
+    {
+      "name": "dndplaybook",
+      "source": "./"
+    }
+  ]
+}
