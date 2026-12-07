@@ -2,8 +2,8 @@
 
 DndPlaybook is where Dungeons & Dragons players and DMs prep their campaigns: characters, NPCs,
 monsters, items, locations, factions and documents such as encounters and shops, with artwork made
-in the context of each one. This plugin connects Claude to your DndPlaybook library and adds a skill
-for building a campaign in it.
+in the context of each one. This plugin connects Claude to your DndPlaybook library and adds skills
+for building campaigns in it.
 
 ## What it includes
 
@@ -14,6 +14,11 @@ for building a campaign in it.
   region and its places, a companion, a villain, a small cast, a signature item, three short
   adventures with their encounters, and a run sheet for the first session, all filed in a campaign
   in your library.
+- **Party campaign** skill. Plans and builds a short campaign for a group of two to eight players
+  from three answers (party size and level, tone, sessions): a region and its places, a villain,
+  factions and a cast, a hook for each player character, three short adventures with their
+  encounters and stat blocks, and a run sheet for the first session, all filed in a campaign in your
+  library.
 
 ## Install in Claude Code
 

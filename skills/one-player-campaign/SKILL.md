@@ -48,6 +48,8 @@ Plan in chat before creating anything. Go from large to small:
    and what the final fight against them looks like: a villain who never fights leaves the finale to
    furniture. Pick their **minions** too, from creatures whose SRD stat block matches what they are
    and who suit the villain (kobolds for a dragon), not a stat block renamed to fit.
+   Minions stay Compendium creatures (`search_compendium`), named in the encounters' steering: only a
+   foe with a name and a story of their own gets a record.
 5. **Companion**: built to cover the hero's gap (see Reference).
 6. **Three adventures**, each one to three sessions: a hook drawn from a backstory thread, an objective,
    a place, and a boss or turning point. The third ends the arc against the villain. List each
@@ -57,12 +59,8 @@ Plan in chat before creating anything. Go from large to small:
    today.
 7. **Signature item**: one item for the hero that gains a property at the end of each adventure.
 
-Plan with roles, not names ("the Collector", "the foster mother"). Then draw the names with
-`suggest_names`: one call per role, with that kind's options, and `exclude` to draw again when none fit.
-Leave the hero's companion for the player to name when the player will play it. A role no pool covers
-(a region, a settlement, a faction) gets a plain description or a name built from a pool word. Note
-anything that went wrong drawing names (a rejected option, a pool that cannot narrow to what the role
-needs, names that read as generic or repeat) and report it to the DM with the plan.
+Plan with roles, not names ("the Collector", "the foster mother"). Then draw the names: see
+**Names** in the Reference.
 
 Show the plan as a short outline with the drawn names, and ask the DM to approve or change it. Done when
 the DM has approved the plan and its names. Nothing is created before this.
@@ -70,29 +68,34 @@ the DM has approved the plan and its names. Nothing is created before this.
 ## 3. Build it in DndPlaybook
 
 Find the campaign the DM named with `list_campaigns`, or make it with `create_campaign` and set its
-setting to the region once that exists. Make the hero with `create_character` when the player has not
+setting to the region once that exists. Its own page is the campaign's hub: once the arc overview
+exists, write a short summary of the arc on it with `edit_page`, naming the overview in full. Make the hero with `create_character` when the player has not
 made them in the app; it takes no subclass (and the app keeps no level), so put both in the arc overview.
 
 **Keep the plot from the player.** Every record created here starts hidden from players on the DM's
 Codex, so the build can write the plot where it belongs. A record the DM made earlier keeps its own
-setting: before writing anything that gives the plot away onto one of those pages, check it is hidden
-(its get tool gives no Codex link) or ask the DM. Put the plot (who the villain is, twists, how it
-ends) in DM-only boxes on pages that will be published, so it stays hidden once they are.
+setting: before writing anything that gives the plot away onto one of those pages, check its get
+tool says it is not public on the Codex, or ask the DM. Put the plot (who the villain is, twists, how it
+ends) in DM-only boxes on pages that will be published, so it stays hidden once they are. Through
+`edit_page` a DM-only box goes in as blocks: Markdown cannot carry one.
 
 When the build is done, ask the DM what the player should see before session one, and publish only
-that with `set_visibility`.
+that with `set_visibility`. A page published under a hidden place stays unreadable (the tool's
+answer says so), so publish the place first, and publishing the campaign's setting opens its wiki to
+players.
 
-A draft reads its home or parent as that record stands when the draft starts, and only the names of
-other records, never their pages. Two drafts started together each invent the same thing their own
+A draft reads its home or parent, and the records its steering picks (a faction's members and seat,
+an encounter's place, monsters and NPCs), as they stand when the draft starts; every other record it
+knows only by name. Two drafts started together each invent the same thing their own
 way: two ferries on one lake, two motives for one villain. So build in **layers**, and wait for each
 layer's drafts to land before starting the next:
 
 | Layer | Record | Tool | Notes |
 |---|---|---|---|
-| 1 | Cast: companion, villain, supporting NPCs, minions, and every named member of a faction | `create_npc`, `create_monster` | Written from the plan, no draft to wait for. Each description names the hero and keeps to what the hero would see. `create_npc` takes no occupation: set it with `update_npc`. A faction's members are fixed when it is created, so make them all here. |
+| 1 | Cast: companion, villain, supporting NPCs, and every named member of a faction | `create_npc`, `create_monster` | Written from the plan, no draft to wait for. Each description names the hero and keeps to what the hero would see. `create_npc` takes no occupation: set it with `update_npc`. A faction's members are fixed when it is created (four at most), so make them all here. |
 | 2 | Region | `create_location` | Tension, peoples, inciting incident, and every named person in it with race and role. |
 | 3 | Settlements and sites | `create_location` | `parent` = region. In `notes`, each named person who appears there with race, role and motive, and what the region already settled (who runs the ferry). |
-| 4 | Faction, signature item | `create_faction`, `create_item` | Faction `seat` = its place, `members` = its NPCs. Item `notes` lists the property it gains after each adventure. |
+| 4 | Faction, signature item | `create_faction`, `create_item` | Faction `seat` = its place, `members` = its NPCs. A member the plan keeps secret (the mayor who is secretly in the cult) stays out of `members`, since a faction's roster is shown to players: keep the membership in DM-only text, and tell the DM they can add it as a private membership in the app. Item `notes` lists the property it gains after each adventure. |
 | 5 | Arc overview, then per adventure an overview note and two or three encounters | `create_document` | Overview `home` = campaign. Encounters: see Reference; `home` = the adventure's site. |
 
 A draft has landed when `get_document`, `get_location`, `get_faction` or `get_item` returns written
@@ -103,22 +106,27 @@ they contradict the plan. When the create tools let you choose the sections or t
 use that: leave out the Secret and Hooks wherever the plan already settles the plot, and say in
 `notes` what is true. Otherwise read every Secret against the plan.
 
+Drafting is the default: it writes each page in the context of the records around it. Turn it off
+for one record (`draft` false, with the page as Markdown in `content`) when the DM has already written
+that page, when a page must say exactly what the plan says (a puzzle's solution, a prophecy's words),
+or when a redraft has drifted from the plan twice.
+
 Drafts also name people and places they invent (a watch captain, an inn) as plain text, with no
 record. After each layer lands, create a record for every invented person or place the plan or the
-run sheet will use: `create_npc` or `create_monster` for people, `create_location` with the drafted
-page as `parent` for places. Then place them and add them to the campaign with the rest, so the
+run sheet will use: `create_npc` or `create_monster` for people, `create_location` for places, with
+`parent` the location they sit in. Then place them and add them to the campaign with the rest, so the
 Binder lists them and pages can link to them.
 
-A monster or NPC that fights has no stat block from `create_monster` or `create_npc`, and the MCP
-cannot make one, so the encounter rates it as 0 XP and pads the fight. Name its base creature and
-challenge rating in the encounter's steering `notes` ("use an Ogre, CR 2"), and tell the DM it needs a
-stat block made in the app.
+**Stat blocks.** Every NPC or monster record that fights needs a stat block, or its encounter rates it
+as 0 XP and pads the fight (Compendium creatures have theirs). Draft one with `generate_stat_block` once its record exists, with the
+`challenge_rating` the plan gives it and its `role` in a few words, under 50 characters ("brute",
+"ambusher"), before the encounters that use it are drafted.
 
-Then place NPCs and monsters in their locations (`place_in_location`) and add the region, faction,
+Then place NPCs, monsters and items in their locations (`place_in_location`) and add the region, faction,
 cast and item to the campaign (`add_to_campaign`). The Binder files itself by place: each location
 lists who is placed there and the documents homed to it, so an adventure's note and encounters land
-under its site. Only arrange what that leaves loose (`file_in_binder`): the arc overview first, then a
-**The hero** folder holding the hero, the companion and the signature item.
+under its site. Read the Binder outline in `get_campaign` before arranging anything, and only arrange
+what that leaves loose (`file_in_binder`): the arc overview first, then a **The hero** folder holding the hero, the companion and the signature item.
 
 When the last draft has landed, read the campaign (`get_campaign`) and every drafted page against the
 plan: names, facts that contradict it or each other, tone, and for each fight the creatures, their
@@ -130,11 +138,10 @@ neighbours. Fix a page that drifted with `edit_page`, after showing the DM the l
 page, and the tool's answer lists them under "Linked as mentions". So name records in full at their
 first mention ("Orla Deepdelve", not "Orla"), and read that list after every write: a generic phrase
 can link to a record that shares its name ("a cave mouth" to a site called Cave Mouth), so reword it.
-Encounters and notes are not linked by name; add them as mention blocks with `edit_page`
-(`entityType` "document").
+Encounters and notes link the same way, by their full title.
 
 Note every problem met while building (a tool that refused, a missing option, a draft that ignored
-its steering) with its cause, for the report.
+its steering, a name pool that could not cover a role) with its cause, for the report.
 
 Before the report, read the pages a player could see (every record but the notes) for anything the
 hero does not know yet, and list for the DM any record still public.
@@ -163,9 +170,32 @@ inventing a price, a line or a reason.
 ## 5. Report
 
 Give the DM the campaign link, the three adventures in one line each, what the drafts changed from the
-plan, the pages to hide, and the problems met while building, each with its cause.
+plan, names the DM may want to change, the pages to hide, and the problems met while building, each
+with its cause. Say that artwork, tokens and printable cards for each record are made in the
+DndPlaybook app.
+
+**Feedback.** When a tool, a draft or a name pool did not do what you or the DM expected, offer to
+pass it to the DndPlaybook team with `submit_feedback`: show the DM the text (what was tried, what
+happened, what was expected), and send it once they agree. Do the same at any point in the build when
+the DM says something is not working as they expected.
 
 ## Reference
+
+### Names
+
+- **Draw** every named role with `suggest_names`, one call per role with that kind's options. Read the
+  whole list, not the first name. Reject a name that spells out a motif (ash, ember, shadow), reads as
+  generic, or sounds like another name in the campaign (the same first letter and sound, the same
+  ending), and draw again with `exclude`.
+- **When a pool cannot narrow** to what the role needs, say so and hand-pick the option that reads
+  right. A companion or character a player will play is theirs to name.
+- **Places** have a pool: `suggest_names` with `kind` place and a `place_type` (region, village,
+  tavern). **Factions** have none: give them a plain description or a name built from a pool word.
+  Check either against the region's other names.
+- **After each layer lands**, list every proper name the drafts used, invented ones included, and fix
+  echoes and near-twins across pages. A person you create for something a draft invented gets a name
+  from `suggest_names`, and the page that named them is reworded to match.
+- Report names the DM may want to change, and any pool that could not cover a role.
 
 ### The mirror villain
 
