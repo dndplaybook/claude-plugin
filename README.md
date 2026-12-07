@@ -19,6 +19,10 @@ for building campaigns in it.
   factions and a cast, a hook for each player character, three short adventures with their
   encounters and stat blocks, and a run sheet for the first session, all filed in a campaign in your
   library.
+- **Populate a town** skill. Fills a hamlet, village, town or city district, new or already in your
+  library, with its places, people and shops: each place a site inside the town, each person an NPC
+  with a want and a secret placed where they are found, each shop a priced shop page with its keeper,
+  all linked to each other and to the town's campaign.
 
 ## Install in Claude Code
 

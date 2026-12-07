@@ -1,8 +1,8 @@
 {
   "name": "dndplaybook",
   "displayName": "DndPlaybook",
-  "version": "0.2.0",
-  "description": "Prep D&D campaigns in your DndPlaybook library: the DndPlaybook connector, and skills for building campaigns with it.",
+  "version": "0.3.0",
+  "description": "Prep D&D campaigns in your DndPlaybook library: the DndPlaybook connector, and skills for building campaigns and towns with it.",
   "author": {
     "name": "DndPlaybook"
   },

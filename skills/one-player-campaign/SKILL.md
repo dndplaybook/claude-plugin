@@ -106,10 +106,12 @@ they contradict the plan. When the create tools let you choose the sections or t
 use that: leave out the Secret and Hooks wherever the plan already settles the plot, and say in
 `notes` what is true. Otherwise read every Secret against the plan.
 
+<!-- shared:drafting-off -->
 Drafting is the default: it writes each page in the context of the records around it. Turn it off
 for one record (`draft` false, with the page as Markdown in `content`) when the DM has already written
 that page, when a page must say exactly what the plan says (a puzzle's solution, a prophecy's words),
 or when a redraft has drifted from the plan twice.
+<!-- /shared:drafting-off -->
 
 Drafts also name people and places they invent (a watch captain, an inn) as plain text, with no
 record. After each layer lands, create a record for every invented person or place the plan or the
@@ -134,11 +136,13 @@ count against the party, and whether they arrive in waves. Done when every recor
 exists, is in the campaign and the Binder, and every drafted page agrees with the plan and with its
 neighbours. Fix a page that drifted with `edit_page`, after showing the DM the list.
 
+<!-- shared:links -->
 **Links.** Text you write is linked for you: each record named in full becomes a mention, once per
 page, and the tool's answer lists them under "Linked as mentions". So name records in full at their
 first mention ("Orla Deepdelve", not "Orla"), and read that list after every write: a generic phrase
 can link to a record that shares its name ("a cave mouth" to a site called Cave Mouth), so reword it.
-Encounters and notes link the same way, by their full title.
+Documents link the same way, by their full title.
+<!-- /shared:links -->
 
 Note every problem met while building (a tool that refused, a missing option, a draft that ignored
 its steering, a name pool that could not cover a role) with its cause, for the report.
@@ -174,19 +178,22 @@ plan, names the DM may want to change, the pages to hide, and the problems met w
 with its cause. Say that artwork, tokens and printable cards for each record are made in the
 DndPlaybook app.
 
+<!-- shared:feedback -->
 **Feedback.** When a tool, a draft or a name pool did not do what you or the DM expected, offer to
 pass it to the DndPlaybook team with `submit_feedback`: show the DM the text (what was tried, what
 happened, what was expected), and send it once they agree. Do the same at any point in the build when
 the DM says something is not working as they expected.
+<!-- /shared:feedback -->
 
 ## Reference
 
+<!-- shared:names -->
 ### Names
 
 - **Draw** every named role with `suggest_names`, one call per role with that kind's options. Read the
   whole list, not the first name. Reject a name that spells out a motif (ash, ember, shadow), reads as
-  generic, or sounds like another name in the campaign (the same first letter and sound, the same
-  ending), and draw again with `exclude`.
+  generic, or sounds like another name nearby (the same first letter and sound, the same ending), and
+  draw again with `exclude`.
 - **When a pool cannot narrow** to what the role needs, say so and hand-pick the option that reads
   right. A companion or character a player will play is theirs to name.
 - **Places** have a pool: `suggest_names` with `kind` place and a `place_type` (region, village,
@@ -196,6 +203,7 @@ the DM says something is not working as they expected.
   echoes and near-twins across pages. A person you create for something a draft invented gets a name
   from `suggest_names`, and the page that named them is reworded to match.
 - Report names the DM may want to change, and any pool that could not cover a role.
+<!-- /shared:names -->
 
 ### The mirror villain
 
