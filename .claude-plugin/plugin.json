@@ -10,5 +10,8 @@
   "repository": "https://github.com/dndplaybook/claude-plugin",
   "license": "Apache-2.0",
   "privacyPolicyUrl": "https://dndplaybook.com/privacy",
+  "termsOfServiceUrl": "https://dndplaybook.com/terms",
+  "documentationUrl": "https://dndplaybook.com/ai-apps",
+  "supportUrl": "https://dndplaybook.com/contact",
   "keywords": ["dnd", "ttrpg", "campaign", "dungeon master"]
 }
