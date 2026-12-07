@@ -23,6 +23,10 @@ for building campaigns in it.
   library, with its places, people and shops: each place a site inside the town, each person an NPC
   with a want and a secret placed where they are found, each shop a priced shop page with its keeper,
   all linked to each other and to the town's campaign.
+- **Import notes** skill. Brings your existing prep (an Obsidian vault, documents, PDFs, exports or
+  pasted text) into your library in your own words: people, places, items, monsters, factions and
+  notes as linked records, secrets in DM-only boxes, in batches you approve, with a log so a later
+  conversation can carry on.
 
 ## Install in Claude Code
 

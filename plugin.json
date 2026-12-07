@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dndplaybook",
-  "version": "0.3.0",
-  "description": "Prep D&D campaigns in your DndPlaybook library: the DndPlaybook connector, and skills for building campaigns and towns with it.",
+  "version": "0.4.0",
+  "description": "Prep D&D campaigns in your DndPlaybook library: the DndPlaybook connector, and skills for building campaigns and towns and importing notes with it.",
   "author": {
     "name": "DndPlaybook",
     "url": "https://dndplaybook.com"
