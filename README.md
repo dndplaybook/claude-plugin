@@ -54,6 +54,33 @@ The plugin runs no local code. Its only connection is the remote connector at
 tool it calls, such as a search term or the text of a new page, and the server answers with records
 from your library. Records the connector creates start hidden from your players until you publish them.
 
+## What the tools can change
+
+Most tools read your library. These change it, and Claude uses them only when you ask:
+
+- **Create and edit.** The `create_*` and `update_*` tools, `edit_page` and `edit_stat_block` add
+  records to your library and change their fields and pages.
+- **Delete.** `delete_record` deletes one of your records for good. It cannot be undone.
+- **Publish, and change who can see a record.** `set_visibility` publishes records to your Codex,
+  where your players (and anyone with the link) can read them, or hides them again.
+- **Send.** `submit_feedback` sends a message to the DndPlaybook team about something that did not
+  work as expected. Claude shows you the text and sends it only once you agree.
+- **Organise.** `add_to_campaign`, `place_in_location`, `file_in_binder`, `remove_from_binder` and
+  `move_document` change which campaign, place or folder a record sits in.
+
+No tool spends your credits or takes a payment, and none reaches anyone else's library.
+
+## AI models behind some tools
+
+Some tools have DndPlaybook's server write part of the answer with another AI model, not Claude:
+
+- **Drafted pages.** When `create_location`, `create_faction`, `create_item` or `create_document`
+  drafts a page, and when `generate_stat_block` writes a stat block, the text is written by OpenAI's
+  models, run by OpenAI. TypeSafe runs short checks on some of that text, such as matching a shop's
+  stock to the rules Compendium. Send `draft` false with your own page to skip the drafting.
+- What these models receive is the record and the library records around it that the draft needs.
+  How each provider handles it is in the privacy policy.
+
 ## Privacy
 
 Privacy policy: https://dndplaybook.com/privacy
