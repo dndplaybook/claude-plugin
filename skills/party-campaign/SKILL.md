@@ -220,6 +220,7 @@ tie to at least one player character's hook, so the final fight is personal for 
 
 ### Encounters for a party
 
+<!-- shared:encounter-design -->
 - Steering: `party_size` is the number of player characters (up to 8); `party_level` is their level.
   Prefer `low` or `moderate` difficulty; a `high` fight is a boss.
 - The threat comes from how many actions each side gets in a round, more than from the XP. Say in
@@ -236,6 +237,7 @@ tie to at least one player character's hook, so the final fight is personal for 
   a way to end it other than death: surrender, escape, bargain.
 - Use `social` and `exploration` encounters as well as `combat`; an adventure that turns on one player
   character often turns on a conversation.
+<!-- /shared:encounter-design -->
 
 ### Rewards
 

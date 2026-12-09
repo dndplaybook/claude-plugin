@@ -23,6 +23,10 @@ for building campaigns in it.
   library, with its places, people and shops: each place a site inside the town, each person an NPC
   with a want and a secret placed where they are found, each shop a priced shop page with its keeper,
   all linked to each other and to the town's campaign.
+- **Build an encounter** skill. Builds an encounter for a party of any size at one of your places,
+  from creatures that belong there: your own monsters and NPCs first, then SRD creatures from the
+  Compendium, each linked and rated in its Combatants block. A reskinned SRD creature can become your
+  own monster with a copy of its stat block.
 - **Import notes** skill. Brings your existing prep (an Obsidian vault, documents, PDFs, exports or
   pasted text) into your library in your own words: people, places, items, monsters, factions and
   notes as linked records, secrets in DM-only boxes, in batches you approve, with a log so a later
