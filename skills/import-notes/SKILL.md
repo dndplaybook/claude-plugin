@@ -104,11 +104,9 @@ the wider place the notes do not hide, or nowhere, and keep where they really ar
 (`add_to_campaign`); a note goes in through its `home`. File each note homed to the campaign under
 its folder (`file_in_binder`); the Binder files everything else by place.
 
-**Stat blocks.** An NPC or monster with a stat block in the notes: `generate_stat_block` at the
-challenge rating the notes give, then `edit_stat_block` until every field matches the notes, and
-remove each trait, action or skill the generator added that the notes do not have. Read the result
-against the notes. Report what the stat block cannot hold, and report the whole block when the
-generator fails.
+**Stat blocks.** An NPC or monster with a stat block in the notes: write it with `edit_stat_block`,
+every field and entry the notes give, in one call; a record with no stat block gets one made from
+what is sent. Read the result against the notes, and report what the stat block cannot hold.
 
 <!-- shared:drafting-off -->
 Drafting is the default: it writes each page in the context of the records around it. Turn it off
