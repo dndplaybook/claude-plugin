@@ -165,8 +165,8 @@ When the fight used a reskin, offer once to make it the DM's own monster, so it 
 artwork and edited: "Make the Ash Hound a monster in your library, with the Wolf's stat block?" On a
 yes, for each one:
 
-1. `create_monster` with its name, creature type, a short Description of how it looks, and
-   `stat_block_from` set to the Compendium creature's UUID from `search_compendium`. It gets an exact
+1. `create_monster` with its name, creature type, `notes` on how it looks, `sections` `["Description"]`,
+   and `stat_block_from` set to the Compendium creature's UUID from `search_compendium`. It gets an exact
    copy of that stat block, which the DM can edit.
 2. `place_in_location` at the encounter's place, then `add_to_campaign` with its UUID if the encounter
    is in a campaign: placing it does not add it to the campaign.

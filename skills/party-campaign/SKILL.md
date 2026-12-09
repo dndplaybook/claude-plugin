@@ -95,7 +95,7 @@ layer's drafts to land before starting the next:
 
 | Layer | Record | Tool | Notes |
 |---|---|---|---|
-| 1 | Cast: villain, lieutenants, supporting NPCs, and every named member of a faction | `create_npc`, `create_monster` | Written from the plan, no draft to wait for. `create_npc` takes no occupation: set it with `update_npc`. Make them all here, before the faction that lists them: `create_faction` takes four, `update_faction` adds more. |
+| 1 | Cast: villain, lieutenants, supporting NPCs, and every named member of a faction | `create_npc`, `create_monster` | Drafted from `notes`: the plan's role, wants, voice, ties and secret for each. The Secret is drafted only from `notes`. A monster's draft has no stat block: `generate_stat_block` makes it. `create_npc` takes no occupation: set it with `update_npc`. Make them all here, and let their drafts land, before the faction that lists them: `create_faction` takes four, `update_faction` adds more. |
 | 2 | Region | `create_location` | Tension, peoples, inciting incident, and every named person in it with race and role. |
 | 3 | Settlements and sites | `create_location` | `parent` = region. In `notes`, each named person who appears there with race, role and motive, and what the region already settled (who runs the ferry). |
 | 4 | Factions, rewards | `create_faction`, `create_item` | Faction `seat` = its place, `members` = its NPCs. A member the plan keeps secret (the mayor who is secretly in the cult) stays out of `members`, since a faction's roster is shown to players: keep the membership in DM-only text, and tell the DM they can add it as a private membership in the app. |

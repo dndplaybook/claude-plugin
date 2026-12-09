@@ -70,15 +70,15 @@ Done when the DM has approved the inventory. Nothing is created before this.
 | 4 | Items, then factions with their members (four at most per call; `update_faction` adds more). A member the notes keep secret (the mayor who is secretly in the cult) stays out of `members`, since a faction's roster is shown to players: keep the membership in DM-only text, and tell the DM they can add it as a private membership in the app | `create_item`, `create_faction` |
 | 5 | Notes, encounters, shops | `create_document` |
 
-**Pages, as written.** `create_location`, `create_faction`, `create_item` and `create_document` take
-the DM's page as Markdown in `content` with `draft` false: nothing is drafted. A quote opening
-`**DM only, not for players:**` or `**Read aloud:**` becomes that box. Keep the DM's headings at `##` and `###`.
+**Pages, as written.** `create_location`, `create_faction`, `create_item`, `create_npc`,
+`create_monster` and `create_document` take the DM's page as Markdown in `content` with `draft` false:
+nothing is drafted. A quote opening `**DM only, not for players:**` or `**Read aloud:**` becomes that
+box. Keep the DM's headings at `##` and `###`.
 
-`create_character`, `create_npc` and `create_monster` take only how the character looks, as plain
-text, in their description. Write the rest of their notes onto the page with `edit_page`: the
-public parts as Markdown, which links the names in it, and each secret as a `dmOnly` block. A block
-is not linked for you: put a mention node in it for each record it names. Set an NPC's occupation
-with `update_npc` (100 characters at most).
+`create_character` takes only how the character looks, as plain text, in its description. Write the
+rest of their notes onto the page with `edit_page`: the public parts as Markdown, which links the
+names in it, and each secret as a `dmOnly` block. A block is not linked for you: put a mention node
+in it for each record it names. Set an NPC's occupation with `update_npc` (100 characters at most).
 
 **Formatting.** The tools take paragraphs, `##` and `###` headings, lists, tables, quotes, bold,
 italic, strikethrough and links. Convert the rest:

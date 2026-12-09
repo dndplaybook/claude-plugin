@@ -87,7 +87,7 @@ name. So build in **layers**, and wait for each layer's drafts to land before st
 | Layer | Record | Tool | Notes |
 |---|---|---|---|
 | 1 | A new town only: the settlement | `create_location` | `scale` settlement, `parent` = its region. In `notes`, the plan's places and people by name as fact, so its Notable Places and Who's Who use them. |
-| 2 | People | `create_npc`, `update_npc`, `edit_page` | See **People's pages** below. Make every faction member here, before the faction that lists them. |
+| 2 | People | `create_npc`, `update_npc` | See **People's pages** below. Make every faction member here, and let their drafts land, before the faction that lists them. |
 | 3 | Places | `create_location` | `scale` site, `parent` = the town. In `notes`: who is found there by full name and role, what the plan says is there, and its secret if it has one, labelled DM only. A site's Secret is drafted only from what `notes` says. |
 | 4 | Placement and campaign | `place_in_location`, `add_to_campaign` | Each person in their place, people found all over town in the town itself. A person whose whereabouts are a secret (in hiding, held captive) goes in the town: a place lists who is there for players to read, so their hiding place goes in their DM-only box. Then add the new places and people to its campaign by their UUIDs, with the town if it is not in the campaign yet: adding a town that is already in it brings nothing new along. |
 | 5 | Shops | `create_document` | `kind` shop, `home` = its place. In `steering`: `proprietor` and `location` as the keeper's and the place's UUIDs, `shop_type`, `price_range`, `stock_size`. In `notes`: what the keeper takes besides coin, and anything the plan settles. |
@@ -96,12 +96,11 @@ name. So build in **layers**, and wait for each layer's drafts to land before st
 A draft has landed when `get_location`, `get_document` or `get_faction` returns written sections,
 usually within one to two minutes. Read again until it has, rather than moving on.
 
-**People's pages.** `create_npc` writes only what you send as the Description, which is how they look
-and nothing else; there is no draft. Set each one's occupation with `update_npc` (100 characters at
-most). Then, for every person the plan names, write the rest of their page with `edit_page`: under
-Personality, what they want and how they talk; under Backstory, a few lines on how they came to be
-here and their ties to the others; and a DM-only box with their secret or leverage. A person who is
-only a face in a crowd keeps the Description alone.
+**People's pages.** `create_npc` drafts the page (Description, Backstory, Personality and a Secret)
+from `notes`, so put in them what the plan says of the person: role, what they want, how they talk,
+ties to the others, and their secret or leverage, which is the only source of the Secret. A person who is
+only a face in a crowd gets `sections` `["Description"]`. Set each one's occupation with `update_npc`
+(100 characters at most).
 
 Drafts invent plot in their open sections (a Secret, Rumours, Who's Who). When the create tools let
 you choose the sections or treat `notes` as fact, use that: leave out what the plan already settles,
