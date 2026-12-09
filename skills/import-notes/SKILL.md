@@ -67,7 +67,7 @@ Done when the DM has approved the inventory. Nothing is created before this.
 | 1 | Places, largest first: a world or region, then settlements, then sites, each with `parent` the place it sits in | `create_location` |
 | 2 | The campaign, if the DM said yes, with `setting` = the notes' main region. A campaign with no setting is public, so when the region comes in a later batch, set it then with `update_campaign` | `create_campaign` |
 | 3 | Player characters, NPCs, monsters | `create_character`, `create_npc`, `create_monster` |
-| 4 | Items, then factions with their members (four at most; a faction's members are fixed when it is made). A member the notes keep secret (the mayor who is secretly in the cult) stays out of `members`, since a faction's roster is shown to players: keep the membership in DM-only text, and tell the DM they can add it as a private membership in the app | `create_item`, `create_faction` |
+| 4 | Items, then factions with their members (four at most per call; `update_faction` adds more). A member the notes keep secret (the mayor who is secretly in the cult) stays out of `members`, since a faction's roster is shown to players: keep the membership in DM-only text, and tell the DM they can add it as a private membership in the app | `create_item`, `create_faction` |
 | 5 | Notes, encounters, shops | `create_document` |
 
 **Pages, as written.** `create_location`, `create_faction`, `create_item` and `create_document` take

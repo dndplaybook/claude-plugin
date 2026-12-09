@@ -87,7 +87,7 @@ name. So build in **layers**, and wait for each layer's drafts to land before st
 | Layer | Record | Tool | Notes |
 |---|---|---|---|
 | 1 | A new town only: the settlement | `create_location` | `scale` settlement, `parent` = its region. In `notes`, the plan's places and people by name as fact, so its Notable Places and Who's Who use them. |
-| 2 | People | `create_npc`, `update_npc`, `edit_page` | See **People's pages** below. Make every faction member here: a faction's members are fixed when it is created. |
+| 2 | People | `create_npc`, `update_npc`, `edit_page` | See **People's pages** below. Make every faction member here, before the faction that lists them. |
 | 3 | Places | `create_location` | `scale` site, `parent` = the town. In `notes`: who is found there by full name and role, what the plan says is there, and its secret if it has one, labelled DM only. A site's Secret is drafted only from what `notes` says. |
 | 4 | Placement and campaign | `place_in_location`, `add_to_campaign` | Each person in their place, people found all over town in the town itself. A person whose whereabouts are a secret (in hiding, held captive) goes in the town: a place lists who is there for players to read, so their hiding place goes in their DM-only box. Then add the new places and people to its campaign by their UUIDs, with the town if it is not in the campaign yet: adding a town that is already in it brings nothing new along. |
 | 5 | Shops | `create_document` | `kind` shop, `home` = its place. In `steering`: `proprietor` and `location` as the keeper's and the place's UUIDs, `shop_type`, `price_range`, `stock_size`. In `notes`: what the keeper takes besides coin, and anything the plan settles. |
