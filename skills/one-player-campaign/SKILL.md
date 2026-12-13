@@ -62,6 +62,12 @@ Plan in chat before creating anything. Go from large to small:
 Plan with roles, not names ("the Collector", "the foster mother"). Then draw the names: see
 **Names** in the Reference.
 
+**Room.** Call `get_user_credits` before showing the plan. On a free account its answer says how many
+more records and campaigns the account can hold; an answer with no such figure means no limit. Count
+what the plan creates: every place, NPC, monster, item, faction and document is one record, and the
+campaign is counted apart. If it does not fit, say so when you show the plan: offer a smaller one that
+fits, and say that Guild members have no limit. Never start a build the account has no room to finish.
+
 Show the plan as a short outline with the drawn names, and ask the DM to approve or change it. Done when
 the DM has approved the plan and its names. Nothing is created before this.
 

@@ -56,6 +56,13 @@ Show the DM an inventory before creating anything:
   the notes that holds notes.
 - **Batches**: about 20 records each, in the order of **Layers** below.
 
+**Room.** Call `get_user_credits` before showing the inventory. On a free account its answer says how
+many more records and campaigns the account can hold; an answer with no such figure means no limit.
+Count what the inventory creates: every place, NPC, monster, item, faction and document is one record,
+and the campaign is counted apart. If it does not fit, say so when you show the inventory: offer a
+smaller one that fits, and say that Guild members have no limit. Never start a build the account has no
+room to finish.
+
 Done when the DM has approved the inventory. Nothing is created before this.
 
 ## 3. Import a batch
